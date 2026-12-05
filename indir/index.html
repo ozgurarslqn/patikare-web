@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patikare — patili mantık bulmacası</title>
+<meta name="description" content="Kedin, köpeğin ya da sevdiklerinle oynadığın mantık bulmacası. Her satır, sütun ve renkte bir pati; patiler çaprazda bile değmez.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ozgurarslqn.github.io/patikare/">
+<meta property="og:title" content="Patikare 🐾">
+<meta property="og:description" content="Kedin, köpeğin… kendi patinle oyna! / A cozy logic puzzle with your own pet.">
+<meta property="og:image" content="https://ozgurarslqn.github.io/patikare/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#f7f1ee;--card:#fff;--ink:#5e3a33;--accent:#e0705f}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1716;--card:#2a2120;--ink:#f2dcd6}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-rounded,"Segoe UI",system-ui,sans-serif;text-align:center}
+main{max-width:520px;margin:0 auto;padding:40px 18px}
+img.icon{width:148px;height:148px;border-radius:34px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+h1{margin:.4em 0 .1em;font-size:2.2rem}
+.tag{font-size:1.15rem;margin:0 0 1.2em}
+.store{display:block;margin:12px auto;max-width:320px;padding:14px 18px;border-radius:16px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;font-size:1.1rem}
+.soon{background:var(--card);border-radius:16px;padding:14px 18px;margin:12px auto;max-width:320px;font-weight:600}
+footer{margin-top:2.5em;font-size:.9rem;opacity:.75}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<img class="icon" src="../icon.png" alt="Patikare">
+<h1>🐾 Patikare</h1>
+<p class="tag" id="tag"></p>
+<div id="links"></div>
+<footer><a href="https://ozgurarslqn.github.io/patikare/privacy/">Gizlilik / Privacy</a> · <a href="https://ozgurarslqn.github.io/patikare/terms/">Şartlar / Terms</a> · <a href="mailto:esselsystem@gmail.com">esselsystem@gmail.com</a></footer>
+</main>
+<script>
+// Uygulamadaki paylaşım bağlantısı buraya gelir: telefona göre mağazaya yönlendirir.
+// Mağazada YAYINLANINCA ilgili satırı doldur / true yap ve scripts/publish-site.sh ile yayınla.
+var PLAY = 'https://play.google.com/store/apps/details?id=com.patidoku.app';
+var PLAY_LIVE = false; // Play'de herkese açık (üretim) olunca true
+var APPSTORE = '';     // App Store bağlantısı (ör. https://apps.apple.com/app/id123456789)
+
+var ua = navigator.userAgent || '';
+var android = /Android/i.test(ua);
+var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+if (android && PLAY_LIVE) location.replace(PLAY);
+else if (ios && APPSTORE) location.replace(APPSTORE);
+
+var L = {
+  tr: ['Kedinin, köpeğinin ya da sevdiklerinin fotoğrafıyla oynadığın mantık bulmacası: her satır, sütun ve renkte bir pati; patiler çaprazda bile değmez.', 'Yakında Google Play ve App Store\'da!', 'Google Play\'den indir', 'App Store\'dan indir'],
+  en: ['A cozy logic puzzle you play with photos of your own cat, dog or loved ones: one pet in every row, column and color — they never touch, not even diagonally.', 'Coming soon to Google Play and the App Store!', 'Get it on Google Play', 'Download on the App Store'],
+  de: ['Ein gemütliches Logikrätsel mit Fotos deiner Katze, deines Hundes oder deiner Liebsten: ein Liebling pro Zeile, Spalte und Farbe – sie berühren sich nie, auch nicht diagonal.', 'Bald bei Google Play und im App Store!', 'Bei Google Play laden', 'Im App Store laden'],
+  es: ['Un acogedor puzle lógico con fotos de tu gato, tu perro o tus seres queridos: una mascota en cada fila, columna y color; nunca se tocan, ni en diagonal.', '¡Pronto en Google Play y App Store!', 'Descárgalo en Google Play', 'Descárgalo en App Store'],
+  pt: ['Um quebra-cabeça lógico com fotos do seu gato, cachorro ou de quem você ama: um pet em cada linha, coluna e cor — eles nunca se tocam, nem na diagonal.', 'Em breve no Google Play e na App Store!', 'Baixe no Google Play', 'Baixe na App Store'],
+  fr: ['Un puzzle logique douillet avec les photos de ton chat, ton chien ou tes proches : un compagnon par ligne, colonne et couleur — ils ne se touchent jamais, même en diagonale.', 'Bientôt sur Google Play et l\'App Store !', 'Disponible sur Google Play', 'Télécharger dans l\'App Store'],
+  it: ['Un rompicapo logico con le foto del tuo gatto, del tuo cane o dei tuoi cari: un animale in ogni riga, colonna e colore — non si toccano mai, nemmeno in diagonale.', 'Presto su Google Play e App Store!', 'Scarica da Google Play', 'Scarica dall\'App Store'],
+  ja: ['うちの猫や犬、大切な人の写真で遊ぶロジックパズル：どの行・列・色にもペットは1匹、斜めでも触れ合いません。', 'Google Play と App Store に近日登場！', 'Google Play で入手', 'App Store からダウンロード'],
+  ko: ['내 고양이, 강아지, 소중한 사람의 사진으로 즐기는 논리 퍼즐: 모든 행·열·색에 반려동물 한 마리, 대각선으로도 닿지 않아요.', 'Google Play와 App Store에 곧 출시!', 'Google Play에서 받기', 'App Store에서 다운로드']
+};
+var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+var T = L[lang] || L.en;
+document.documentElement.lang = L[lang] ? lang : 'en';
+document.getElementById('tag').textContent = T[0];
+var links = document.getElementById('links');
+function btn(href, text) {
+  var a = document.createElement('a');
+  a.className = 'store'; a.href = href; a.textContent = text;
+  links.appendChild(a);
+}
+if (PLAY_LIVE && !ios) btn(PLAY, '▶ ' + T[2]);
+if (APPSTORE && !android) btn(APPSTORE, ' ' + T[3]);
+if (!links.children.length) {
+  var s = document.createElement('div');
+  s.className = 'soon'; s.textContent = '🐾 ' + T[1];
+  links.appendChild(s);
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f2810ac77c004a1fa6e7cdbe977b2c51"}'></script>
+</body>
+</html>
