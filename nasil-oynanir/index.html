@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patikare nasıl oynanır? / How to play Patikare</title>
+<meta name="description" content="Patikare kuralları ve ipuçları: her satır, sütun ve renkte bir pati; patiler çaprazda bile değmez. How to play the cozy pet logic puzzle.">
+<link rel="canonical" href="https://patikare.app/nasil-oynanir/">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#f7f1ee;--card:#fff;--ink:#5e3a33;--accent:#e0705f}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1716;--card:#2a2120;--ink:#f2dcd6}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"Segoe UI",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:32px 18px}
+img.icon{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+h1{font-size:2rem;margin:.3em 0}
+h2{margin-top:1.6em}
+.card{background:var(--card);border-radius:18px;padding:6px 20px 14px;margin:18px 0}
+.play{display:inline-block;margin:10px 0;padding:14px 26px;border-radius:16px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;font-size:1.1rem}
+footer{margin-top:2.5em;font-size:.9rem;opacity:.8}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<img class="icon" src="../icon.png" alt="Patikare">
+<h1>🐾 Patikare nasıl oynanır?</h1>
+<p>Patikare, kedi ve köpek severler için tasarlanmış sakin bir mantık bulmacasıdır. Amaç, tahtadaki her renkli bölgeye tam bir pati yerleştirmektir. Şans yoktur: her bulmacanın tek bir çözümü vardır ve doğru akıl yürütmeyle her zaman bulunur.</p>
+<p><a class="play" href="../">▶ Tarayıcıda hemen oyna</a></p>
+<div class="card">
+<h2>Kurallar</h2>
+<ul>
+<li>Her renkli bölgede tam <b>1 pati</b> olur.</li>
+<li>Her satırda ve her sütunda tam <b>1 pati</b> olur.</li>
+<li>Patiler birbirine <b>değemez</b>; çapraz komşu kareler de buna dahildir.</li>
+</ul>
+<h2>Kontroller</h2>
+<ul>
+<li><b>Tek dokunuş:</b> kareye ✕ koyar ya da kaldırır. ✕, "burada pati olamaz" notudur.</li>
+<li><b>Çift dokunuş:</b> kareye pati koyar. Yanlış pati bir can götürür; üç canın var.</li>
+<li><b>Sürükleme:</b> birden çok kareye aynı anda ✕ koyar ya da siler.</li>
+<li><b>💡 İpucu:</b> bir sonraki mantıklı adımı nedeniyle birlikte gösterir.</li>
+</ul>
+</div>
+<h2>Çözüm ipuçları</h2>
+<ol>
+<li><b>Tek kareli bölgeler:</b> bir renk tek kareden oluşuyorsa pati oradadır.</li>
+<li><b>Çevreyi ✕'le:</b> pati koyduğun karenin satırını, sütununu ve sekiz komşusunu ✕'le.</li>
+<li><b>Satıra sıkışan renk:</b> bir rengin tüm boş kareleri aynı satırdaysa, o satırın diğer karelerinde pati olamaz. Aynısı sütunlar için de geçerlidir.</li>
+<li><b>Sayma kuralı:</b> iki renk yalnızca aynı iki satırı kaplıyorsa, o iki satırdaki diğer renklere pati gelmez.</li>
+<li><b>Deneme yapma:</b> emin olmadığın kareye pati koyma; önce ✕'lerle seçenekleri daralt.</li>
+</ol>
+<h2>Oyun modları</h2>
+<p><b>Bölümler</b> kolaydan zora ilerler; her onuncu bölüm 🔥 zor bölümdür. <b>Günlük bulmaca</b> herkes için aynıdır, her gün yenilenir ve sonucunu paylaşabilirsin. <b>Meydan okuma</b> süreye karşı oynanır. Tarayıcı sürümünde günlük bulmaca, meydan okuma ve ilk 30 bölüm ücretsiz açıktır; 2000 bölüm, Pati Kafe ve kendi kedinin ya da köpeğinin fotoğrafıyla oynamak mobil uygulamadadır.</p>
+
+<hr>
+<h1 lang="en">🐾 How to play Patikare</h1>
+<div lang="en">
+<p>Patikare is a cozy logic puzzle for cat and dog lovers. Your goal is to place exactly one pet in every colored region of the board. There is no luck involved: every puzzle has a single solution that can always be found by reasoning.</p>
+<p><a class="play" href="../">▶ Play now in your browser</a></p>
+<div class="card">
+<h2>Rules</h2>
+<ul>
+<li>Every colored region holds exactly <b>1 pet</b>.</li>
+<li>Every row and every column holds exactly <b>1 pet</b>.</li>
+<li>Pets can <b>never touch</b>, not even diagonally.</li>
+</ul>
+<h2>Controls</h2>
+<ul>
+<li><b>Single tap:</b> places or removes an ✕, a note meaning "no pet here".</li>
+<li><b>Double tap:</b> places a pet. A wrong pet costs a life; you have three.</li>
+<li><b>Drag:</b> marks or clears several squares at once.</li>
+<li><b>💡 Hint:</b> shows the next logical step and explains why.</li>
+</ul>
+</div>
+<h2>Solving tips</h2>
+<ol>
+<li><b>Single-square regions:</b> if a color is only one square, the pet goes there.</li>
+<li><b>Clear the surroundings:</b> after placing a pet, mark its row, column and all eight neighbors with ✕.</li>
+<li><b>Colors locked to a row:</b> if all free squares of a color share one row, no other square in that row can hold a pet. The same works for columns.</li>
+<li><b>Counting:</b> if two colors only cover the same two rows, the other colors in those rows can't hold a pet.</li>
+<li><b>Don't guess:</b> narrow the options with ✕ marks before you place a pet.</li>
+</ol>
+<h2>Game modes</h2>
+<p><b>Levels</b> go from easy to hard; every tenth level is a 🔥 hard one. The <b>daily puzzle</b> is the same for everyone, changes every day and can be shared. <b>Challenge</b> mode is played against the clock. In the browser the daily puzzle, challenges and the first 30 levels are free; 2000 levels, the Pet Café and playing with photos of your own cat or dog are in the mobile app.</p>
+</div>
+<footer><a href="../">Oyna / Play</a> · <a href="../indir/">Uygulama / App</a> · <a href="../privacy/">Gizlilik / Privacy</a> · <a href="../terms/">Şartlar / Terms</a> · <a href="mailto:esselsystem@gmail.com">esselsystem@gmail.com</a></footer>
+</main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f2810ac77c004a1fa6e7cdbe977b2c51"}'></script>
+</body>
+</html>
