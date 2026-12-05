@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1ee">
+
+<meta name="description" content="Patikare: a cozy pet logic puzzle. One pet in every row, column and color. Play free in your browser.">
+<link rel="canonical" href="https://patikare.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://patikare.app/">
+<meta property="og:title" content="Patikare – Pet logic puzzle">
+<meta property="og:description" content="Patikare: a cozy pet logic puzzle. One pet in every row, column and color. Play free in your browser.">
+<meta property="og:image" content="https://patikare.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Patikare – Pet logic puzzle | Play free</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-7U9T8SeD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-7eauO-WJ.css">
+</head>
+<body>
+<main>
+<div class="top"><button id="rst" class="tbtn" aria-label="Baştan başla">🔄</button><div class="gtitle"><b id="gname"></b><small><span id="gdiff"></span><span id="gtime"></span></small></div><button id="gear" class="tbtn" aria-label="Ayarlar">⚙️</button></div>
+<div id="lives" aria-live="polite"></div>
+<div id="rprog" aria-hidden="true"></div>
+<ul><li>Her renkte 1 pati</li><li>Her satırda ve sütunda 1 pati</li><li>Patiler birbirine değemez (çaprazlar dahil)</li></ul>
+<div class="row" id="lv"></div>
+<div id="msg" aria-live="polite"></div>
+<div id="hbub" class="bub" hidden></div>
+<div id="board" role="grid" aria-label="Oyun tahtası"></div>
+<p class="tip">Tek dokun: ✕ koy veya kaldır. Çift dokun: pati koy. Sürükleyerek birden çok ✕ koy: boş hücreden başlarsan ekler, ✕'ten başlarsan siler.</p>
+<div class="tools"><button id="undo" class="tool t-undo"><i>↩️</i><span></span></button><button id="hint" class="tool t-hint"><i>💡</i><span></span><em></em></button><span id="boost"><button id="laser" class="tool t-laser"><i>🔦</i><span></span><em></em></button><button id="nip" class="tool t-nip"><i>🦴</i><span></span><em></em></button></span><button id="clr" hidden>Temizle</button></div>
+<div class="row" id="applyrow"><button id="apply" hidden>✅ Uygula: ✕'leri koy</button><button id="hcancel" hidden>İptal</button></div>
+<div class="row"><button id="new"></button><button id="share" hidden>📤 Paylaş</button></div>
+<div id="set" hidden><div class="sethead"><b id="sethd">⚙️ Ayarlar</b><button id="sclose">✕ Kapat</button></div>
+<div class="setbody"><div id="snote"></div>
+<div id="gmrow" class="gmcard" hidden><div class="gm-medals">🏆<span>🥇</span>🎖</div><b id="gmtitle"></b><p id="gmtip"></p><div class="row"><button id="gsign"></button><button id="glb" hidden>🏆 Sıralamalar</button><button id="gach" hidden>🎖 Başarımlar</button></div></div>
+<section class="sgc sg-ev" id="evsec" hidden>
+<h3 class="sgh">❄️ Kış etkinliği</h3><div id="evbody"></div>
+</section>
+<section class="sgc sg-pets">
+<h3 class="sgh">🐾 Pati Ailem</h3><div id="pets"></div>
+</section>
+<section class="sgc sg-snd">
+<h3 class="sgh">🔊 Ses ve dil</h3>
+<label class="lbl"><input type="checkbox" id="snd"> Ses efektleri</label>
+<label class="lbl" id="musrow" hidden><input type="checkbox" id="mus"> Müzik</label>
+<label class="lbl" id="voxrow" hidden><input type="checkbox" id="vox"> Sesli tezahürat</label>
+<label class="lbl"><input type="checkbox" id="vibt"> Titreşim</label>
+<label class="lbl" id="ntfrow" hidden><input type="checkbox" id="ntf"> 🔔 Günlük hatırlatma</label>
+<label class="lbl" id="wtrrow" hidden><input type="checkbox" id="wtr"> 💧 Su içme hatırlatıcısı</label>
+<label class="lbl" id="zodrow">♈ Burcun <select id="zod"></select></label>
+<label class="lbl">🌐 Dil / Language <select id="lang"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
+</section>
+<section class="sgc sg-game">
+<h3 class="sgh">🎮 Oyun</h3>
+<label class="lbl"><input type="checkbox" id="ax"> Otomatik ✕ (pati koyunca çevresini işaretle)</label>
+<label class="lbl"><input type="checkbox" id="auto"> Bölüm bitince otomatik sonrakine geç</label>
+<label class="lbl"><input type="checkbox" id="cb"> Renk körlüğü modu (renklere harf ekle)</label>
+<label class="lbl"><input type="checkbox" id="big"> Büyük yazı</label>
+<div class="row"><button id="how">❓ Nasıl oynanır?</button></div>
+</section>
+<section class="sgc sg-prof">
+<h3 class="sgh">👤 Profil</h3>
+<div class="pr-hero"><div class="pr-av" id="prav"></div><b class="pr-who" id="prwho"></b><label class="pr-nm">Adın <input id="nm" maxlength="14"></label><div class="pr-st" id="prst"></div></div>
+<p class="lbl">Profil resmin</p><div id="avs"></div>
+<p class="lbl">Profil çerçeven</p><div id="frs"></div>
+</section>
+<section class="sgc sg-prog">
+<h3 class="sgh">📊 İlerleme</h3>
+<details id="qd"><summary id="qsum"></summary><div class="statbox" id="qlist"></div></details>
+<details class="fold-d"><summary>📊 İstatistikler ve başarımlar</summary><div class="statbox" id="stats"></div></details>
+<p class="lbl">🏆 Kupa vitrini</p><div id="tro" class="tro"></div>
+<p class="lbl">📅 Seri takvimi</p><div id="cal"></div>
+<p class="lbl">🐾 Pati Kafe konukları</p><div id="cards" class="cards"></div>
+</section>
+<section class="sgc sg-shop">
+<h3 class="sgh">🛒 Mağaza</h3>
+<div class="row"><button id="s1">+1 ipucu · 15🪙</button><button id="s2">Can yenile · 10🪙</button></div><div class="row"><button id="s3">Bölümü atla · 40🪙</button></div><div id="shopmsg" role="status"></div><p class="shophelp">💡 İpucu: oynadığın bulmacada 1 ipucu hakkı daha · ❤️ Can yenile: tüm canların dolar · ⏭ Atla: bu bölümü geçip sıradakine gidersin</p><div id="pigshop" class="pig-shop"></div><div id="iap"></div>
+</section>
+<section class="sgc sg-save fold">
+<h3 class="sgh">💾 Yedek<i class="fold-ar">▾</i></h3>
+<p class="tip">İlerleme kodu ile ilerlemeni başka bir cihaza taşıyabilirsin.</p><textarea id="code" rows="3" placeholder="Kodu buraya yapıştır"></textarea><div class="row"><button id="exp">📤 Kod oluştur</button><button id="imp">📥 Kodu yükle</button></div>
+</section>
+<section class="sgc sg-about fold">
+<h3 class="sgh">ℹ️ Hakkında<i class="fold-ar">▾</i></h3>
+<p class="tip">🔒 Gizlilik: Hesap gerekmez. Pati fotoğrafların yalnızca bu cihazda kalır, hiçbir yere gönderilmez. Google Play Games veya Game Center'a giriş yaparsan skorların ve ilerlemen o hesaba gönderilir. Uygulamayı geliştirmek için anonim kullanım verisi toplanır. Reklamlar Google AdMob ile gösterilir; kişiselleştirme için izin istenir.</p>
+<p class="tip">Sesler: Kenney.nl (CC0), Pixabay · Patikare v<span id="ver"></span></p>
+</section>
+</div></div>
+</main>
+<div id="win" hidden><button id="whome">🏠</button><div class="wbox"><div id="wtitle"></div><div id="wcat"></div><div id="wsub"></div><div id="wstars"></div><div id="wtime"></div><div id="wwhy"></div><div id="wgain"></div><button id="wshare">📤 Paylaş</button><div id="wextra"></div><button id="wpig" hidden></button><button id="wx2" hidden></button><button id="wskip" hidden></button><button id="wnext"></button><div id="wrow2"><button id="wcafe" hidden></button></div></div></div>
+<div id="map" hidden></div>
+<div id="splash"><div><div id="sq"></div><div id="sqa"></div></div><div class="sbarw"><div id="scat"></div><div class="sbar"><i id="sfill"></i></div></div><div class="slogo">🐾 PATİKARE</div></div>
+<div id="tut" hidden><div class="box"><div class="big" id="tbig"></div><div id="ttext"></div><button id="tnext"></button></div></div>
+</body>
+</html>
